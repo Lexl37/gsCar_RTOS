@@ -1,0 +1,8 @@
+# wiznet/SConscript - 编译W5500驱动
+from building import *
+
+cwd  = GetCurrentDir()
+src  = Glob('*.c')
+CPPPATH = [cwd]
+group = DefineGroup('WIZnet', src, depend = ['RT_USING_WIZNET'], CPPPATH = CPPPATH)
+Return('group')

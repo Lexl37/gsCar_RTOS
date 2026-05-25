@@ -1,0 +1,12 @@
+# applications/SConscript - 编译应用层所有源文件
+import os
+from building import *
+
+cwd  = GetCurrentDir()
+src  = Glob('*.c')        # 编译当前目录所有.c文件
+src += Glob('Hardware/*.c') # 编译Hardware子目录所有.c文件
+
+CPPPATH = [cwd, cwd + '/Hardware']
+
+group = DefineGroup('Applications', src, depend = [''], CPPPATH = CPPPATH)
+Return('group')
